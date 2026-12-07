@@ -249,6 +249,12 @@ svg {
   align-items: center;
 }
 
+.hero-grid > *,
+.release-grid > *,
+.feature-grid > * {
+  min-width: 0;
+}
+
 .hero-kicker {
   font-size: 13px;
   font-weight: 600;
@@ -627,12 +633,17 @@ svg {
   color: var(--ink);
 }
 
+/* Mobile Sticky Download Bar (hidden on desktop) */
+.mobile-sticky-bar {
+  display: none;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .hero-grid,
   .release-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
   }
 
   .feature-grid {
@@ -641,9 +652,27 @@ svg {
 }
 
 @media (max-width: 640px) {
+  body {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    height: 56px;
+  }
+
   .nav,
   .header-actions .btn {
     display: none;
+  }
+
+  .theme-btn,
+  .menu-btn {
+    width: 40px;
+    height: 40px;
   }
 
   .menu-btn {
@@ -651,15 +680,124 @@ svg {
   }
 
   .hero {
-    padding: 44px 0 48px;
+    padding: 32px 0 36px;
+  }
+
+  .hero-title {
+    font-size: 28px;
+    line-height: 1.28;
+    margin-bottom: 14px;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    margin-bottom: 22px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-actions .btn,
+  .download-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .reader-demo {
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .demo-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .demo-tab {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  .demo-page {
+    padding: 18px 16px 14px;
+    min-height: 270px;
+  }
+
+  .demo-pager-btns button {
+    padding: 6px 12px;
   }
 
   .section {
-    padding: 48px 0;
+    padding: 40px 0;
+  }
+
+  .section-title {
+    font-size: 24px;
   }
 
   .feature-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
+  }
+
+  .download-box {
+    padding: 20px 16px;
+  }
+
+  .hash-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .hash-code {
+    white-space: normal;
+    word-break: break-all;
+    font-size: 11px;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 8px 12px;
+  }
+
+  .faq-q {
+    font-size: 15px;
+    padding: 16px 0;
+  }
+
+  .mobile-sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-sticky-info {
+    min-width: 0;
+  }
+
+  .mobile-sticky-title {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .mobile-sticky-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
   }
 }

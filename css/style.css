@@ -436,20 +436,6 @@ a {
 
 .highlight-green {
   color: var(--primary);
-  position: relative;
-  display: inline-block;
-}
-
-.highlight-green::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 4px;
-  width: 100%;
-  height: 9px;
-  background: rgba(46, 125, 78, 0.16);
-  border-radius: 4px;
-  z-index: -1;
 }
 
 .hero-subtitle {
@@ -700,6 +686,7 @@ a {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   display: flex;
   gap: 14px;
+  white-space: nowrap;
   font-size: 10px;
   font-weight: 600;
   color: #5a7360;
@@ -948,10 +935,16 @@ a {
     block-size: 3px;
     background: var(--primary);
     border-radius: 3px;
-    @media (prefers-reduced-motion: no-preference) {
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .preview-tabs-nav::before {
       transition: inset 0.25s var(--ease-spring);
     }
-    @media (forced-colors: active) {
+  }
+
+  @media (forced-colors: active) {
+    .preview-tabs-nav::before {
       background: CanvasText;
     }
   }
@@ -1382,7 +1375,10 @@ a {
   border-bottom: 2px solid var(--primary);
   transform: rotate(-45deg);
   flex-shrink: 0;
-  @media (prefers-reduced-motion: no-preference) {
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .faq-question::before {
     transition: transform 0.22s var(--ease-spring);
   }
 }

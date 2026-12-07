@@ -1,115 +1,334 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. 浅色 / 深色主题切换
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ── 1. 浅色 / 深色主题切换 ──
   const root = document.documentElement;
   const themeBtn = document.getElementById("theme-toggle");
   const savedTheme = localStorage.getItem("shijuan_web_theme");
-  if (savedTheme === "dark") {
-    root.setAttribute("data-theme", "dark");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    root.setAttribute("data-theme", savedTheme);
   }
   themeBtn?.addEventListener("click", () => {
-    const isDark = root.getAttribute("data-theme") === "dark";
-    const next = isDark ? "light" : "dark";
-    if (next === "dark") root.setAttribute("data-theme", "dark");
-    else root.removeAttribute("data-theme");
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const currentAttr = root.getAttribute("data-theme");
+    const isCurrentlyDark = currentAttr ? currentAttr === "dark" : sysDark;
+    const next = isCurrentlyDark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
     localStorage.setItem("shijuan_web_theme", next);
   });
 
-  // 2. 移动端抽屉菜单
-  const menuBtn = document.getElementById("menu-toggle");
-  const drawer = document.getElementById("mobile-drawer");
-  menuBtn?.addEventListener("click", () => {
-    const open = drawer?.classList.toggle("open") ?? false;
-    menuBtn.setAttribute("aria-expanded", String(open));
-  });
-  drawer?.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      drawer.classList.remove("open");
-      menuBtn?.setAttribute("aria-expanded", "false");
+  // ── 2. 移动端抽屉菜单 ──
+  const menuToggle = document.querySelector(".menu-toggle");
+  const mobileDrawer = document.querySelector(".mobile-nav-drawer");
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobileDrawer.classList.toggle("open");
+      menuToggle.classList.toggle("active", isOpen);
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileDrawer.classList.remove("open");
+        menuToggle.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  // ── 3. 顶栏滚动阴影加深 ──
+  const header = document.querySelector(".header");
+  if (header) {
+    let ticking = false;
+    const updateHeader = () => {
+      header.classList.toggle("header-scrolled", window.scrollY > 20);
+      ticking = false;
+    };
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateHeader);
+          ticking = true;
+        }
+      },
+      { passive: true },
+    );
+    updateHeader();
+  }
+
+  // ── 4. 多标签预览切换 (支持 hidden="until-found" 与 beforematch) ──
+  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+  const previewPanels = Array.from(document.querySelectorAll(".preview-panel"));
+
+  function activateTab(targetId) {
+    if (!targetId) return;
+    tabButtons.forEach((btn) => {
+      const selected = btn.getAttribute("data-target") === targetId;
+      btn.setAttribute("aria-selected", String(selected));
+      btn.classList.toggle("active", selected);
+      if (selected) {
+        btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+    });
+    previewPanels.forEach((panel) => {
+      if (panel.id === targetId) {
+        panel.hidden = false;
+        panel.tabIndex = 0;
+        panel.classList.add("active");
+      } else {
+        panel.hidden = "until-found";
+        panel.removeAttribute("tabindex");
+        panel.classList.remove("active");
+      }
+    });
+  }
+
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("data-target");
+      activateTab(targetId);
+      if (targetId === "tab-shelf") animateStats();
     });
   });
 
-  // 3. 阅读器交互预览（纸白 / 护眼绿 / Kindle OLED + 试翻页）
-  const demoPage = document.getElementById("demo-page");
-  const demoChapter = document.getElementById("demo-chapter");
-  const demoHeading = document.getElementById("demo-heading");
-  const demoBody = document.getElementById("demo-body");
-  const demoCounter = document.getElementById("demo-counter");
-  const prevBtn = document.getElementById("demo-prev");
-  const nextBtn = document.getElementById("demo-next");
+  previewPanels.forEach((panel) => {
+    panel.addEventListener("beforematch", () => {
+      activateTab(panel.id);
+    });
+  });
+
+  // ── 5. 阅读器配色切换与交互翻页动画 ──
+  const readerWindow = document.getElementById("demo-reader-window");
+  const readerContent = document.getElementById("demo-reader-content");
+  const chapterTitleEl = document.getElementById("demo-chapter-title");
+  const themeStatusEl = document.getElementById("demo-theme-status");
+  const pageProgressEl = document.getElementById("demo-page-progress");
+  const prevPageBtn = document.getElementById("demo-prev-page");
+  const nextPageBtn = document.getElementById("demo-next-page");
+  const themeDots = document.querySelectorAll(".theme-dot");
+
+  const themePalettes = {
+    green: { bg: "#cce8cf", ink: "#23301f", name: "护眼绿模式" },
+    white: { bg: "#f8f3ea", ink: "#2b241c", name: "纸白模式" },
+    beige: { bg: "#f5e6c8", ink: "#3a2f22", name: "米黄模式" },
+    night: { bg: "#171512", ink: "#a8a296", name: "夜间模式" },
+    black: { bg: "#000000", ink: "#d8d8d8", name: "Kindle OLED 纯黑" },
+  };
 
   const samplePages = [
     {
-      chapter: "第一卷 · 序章",
-      heading: "纸墨之间的安静阅读",
+      title: "《狼与香辛料》第 I 卷 第 1 章",
       paragraphs: [
-        "点一次搜索同时跑多个内置书源，同一本书自动合并到一起；哪个源连不上，详情页和阅读器里都能一键换源。",
-        "支持左右平推、日漫右翻、贝塞尔曲线仿真卷页以及上下滚动，切换翻页方式时当前阅读进度无缝保留。"
-      ]
+        "帕斯罗村的麦田里，沉甸甸的麦穗在初秋微风的吹拂下翻滚着金色波浪。旅行商人罗伦斯驾着装满小麦的马车，在石子路上缓缓前行。",
+        "在这片丰饶的土地上，流传着掌管丰收的狼神赫萝的古老传说。然而当罗伦斯掀开马车后座堆叠的麦捆时，探出麦草堆的却是一对毛茸茸的尖耳……",
+      ],
     },
     {
-      chapter: "第一卷 · 第二节",
-      heading: "离线也能稳稳看书",
+      title: "贝塞尔仿真翻书与日漫右翻",
       paragraphs: [
-        "加入书架时自动缓存目录与封面；详情页「缓存」支持全卷下载、只补最新一话，或分卷勾选增量下载与删除。",
-        "开启 Kindle 电子书模式后，完全关闭过渡动画并自动降低屏幕亮度，支持 OLED 纯黑与 LCD 黑白背景切换。"
-      ]
+        "基于离屏位图与二次贝塞尔曲线重新编写的仿真翻书引擎，手指拖动时折角跟随手势真实弯曲，并带有柔和折痕阴影与纸张背面微弱透字。",
+        "在「上下滚动 / 左右平推 / 日漫翻书 / 仿真翻书」之间随时互切时，阅读器会自动按当前位置保留进度，不再回顶。",
+      ],
     },
     {
-      chapter: "第一卷 · 第三节",
-      heading: "本地导入与离线听书",
+      title: "Kindle 墨水屏省电模式",
       paragraphs: [
-        "手机里的 TXT、EPUB、PDF 都能直接导入书架，在线追的书也能随时导出成 TXT 或带完整目录的 EPUB。",
-        "内置离线语音听书，自动识别旁白与男女角色对话，支持语速调节、定时关闭与断点续听。"
-      ]
-    }
+        "开启电子书模式后，页面跳转、工具栏滑出、翻页过渡动画全部归零，屏幕自动降至舒适低亮度，同时可分别选择 OLED 纯黑或 LCD 黑白背景。",
+        "即使断网出行，加入书架的小说和漫画仍会保留目录与持久化封面，随时打开直接续读。",
+      ],
+    },
   ];
+  let sampleIdx = 0;
 
-  let pageIndex = 0;
-
-  function renderSamplePage() {
-    if (!demoBody || !demoHeading || !demoChapter || !demoCounter) return;
-    const item = samplePages[pageIndex];
-    demoChapter.textContent = item.chapter;
-    demoHeading.textContent = item.heading;
-    demoBody.innerHTML = item.paragraphs
-      .map((p) => `<p class="demo-text">${p}</p>`)
-      .join("");
-    demoCounter.textContent = `${pageIndex + 1} / ${samplePages.length}`;
+  function renderSamplePage(animateCurl) {
+    if (!readerContent || !chapterTitleEl || !pageProgressEl) return;
+    const item = samplePages[sampleIdx];
+    chapterTitleEl.textContent = item.title;
+    readerContent.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join("");
+    pageProgressEl.textContent = `第 ${sampleIdx + 1} / ${samplePages.length} 页 仿真翻书`;
+    if (animateCurl && readerWindow && !prefersReducedMotion) {
+      readerWindow.classList.remove("curl-flipping");
+      void readerWindow.offsetWidth;
+      readerWindow.classList.add("curl-flipping");
+    }
   }
 
-  document.querySelectorAll(".demo-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".demo-tab").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      const paper = btn.getAttribute("data-paper") || "paper";
-      demoPage?.setAttribute("data-paper", paper);
+  prevPageBtn?.addEventListener("click", () => {
+    sampleIdx = (sampleIdx - 1 + samplePages.length) % samplePages.length;
+    renderSamplePage(true);
+  });
+
+  nextPageBtn?.addEventListener("click", () => {
+    sampleIdx = (sampleIdx + 1) % samplePages.length;
+    renderSamplePage(true);
+  });
+
+  themeDots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      const key = dot.getAttribute("data-theme");
+      const palette = themePalettes[key];
+      if (!palette || !readerWindow) return;
+      themeDots.forEach((d) => {
+        d.classList.remove("active");
+        d.setAttribute("aria-pressed", "false");
+      });
+      dot.classList.add("active");
+      dot.setAttribute("aria-pressed", "true");
+      readerWindow.style.backgroundColor = palette.bg;
+      readerWindow.style.color = palette.ink;
+      if (themeStatusEl) themeStatusEl.textContent = `98% ${palette.name}`;
     });
   });
 
-  prevBtn?.addEventListener("click", () => {
-    pageIndex = (pageIndex - 1 + samplePages.length) % samplePages.length;
-    renderSamplePage();
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    pageIndex = (pageIndex + 1) % samplePages.length;
-    renderSamplePage();
-  });
-
-  renderSamplePage();
-
-  // 4. FAQ 折叠
-  document.querySelectorAll(".faq-q").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = btn.closest(".faq-item");
-      if (!item) return;
-      const isOpen = item.classList.toggle("open");
-      const icon = btn.querySelector(".faq-icon");
-      if (icon) icon.textContent = isOpen ? "−" : "+";
+  // ── 6. 手机模型 3D 视差交互、实时时钟与进度条填充 ──
+  const phoneFrame = document.querySelector(".phone-frame");
+  const mockupWrapper = document.querySelector(".hero-mockup-wrapper");
+  if (phoneFrame && mockupWrapper && !prefersReducedMotion) {
+    mockupWrapper.addEventListener(
+      "mousemove",
+      (e) => {
+        const rect = mockupWrapper.getBoundingClientRect();
+        const ry = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 7;
+        const rx = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -7;
+        phoneFrame.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      },
+      { passive: true },
+    );
+    mockupWrapper.addEventListener("mouseleave", () => {
+      phoneFrame.style.transform = "";
     });
-  });
+  }
 
-  // 5. SHA-256 复制
+  const clockEl = document.getElementById("mock-clock");
+  if (clockEl) {
+    const updateClock = () => {
+      const now = new Date();
+      clockEl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
+  }
+
+  const progressBars = document.querySelectorAll(".mock-progress-inner");
+  if (progressBars.length && !prefersReducedMotion) {
+    const targets = Array.from(progressBars).map((b) => b.style.width || "60%");
+    progressBars.forEach((b) => (b.style.width = "0%"));
+    setTimeout(() => {
+      progressBars.forEach((b, i) => {
+        setTimeout(() => (b.style.width = targets[i]), i * 160 + 250);
+      });
+    }, 350);
+  }
+
+  // ── 7. 统计数字滚动累加动效 ──
+  let statsAnimated = false;
+  function animateStats() {
+    if (statsAnimated || prefersReducedMotion) return;
+    statsAnimated = true;
+    const nums = document.querySelectorAll(".shelf-stat-num");
+    const specs = [
+      { el: nums[0], target: 16, suffix: " 本" },
+      { el: nums[1], target: 100, suffix: "%" },
+      { el: nums[2], target: 0, suffix: " 字节" },
+    ];
+    specs.forEach(({ el, target, suffix }) => {
+      if (!el) return;
+      const start = performance.now();
+      const duration = 900;
+      const step = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = `${Math.round(target * eased)}${suffix}`;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ── 8. 搜索词条打字动画 ──
+  const searchQueryEl = document.querySelector(".search-query-text");
+  if (searchQueryEl && !prefersReducedMotion) {
+    const phrases = [
+      "关于邻家的天使大人",
+      "狼与香辛料 Spring Log",
+      "葬送的芙莉莲",
+      "败犬女主太多了",
+    ];
+    let pIdx = 0;
+    let cIdx = phrases[0].length;
+    let deleting = true;
+    setInterval(() => {
+      const phrase = phrases[pIdx];
+      if (deleting) {
+        cIdx = Math.max(0, cIdx - 1);
+        searchQueryEl.textContent = phrase.slice(0, cIdx);
+        if (cIdx === 0) {
+          deleting = false;
+          pIdx = (pIdx + 1) % phrases.length;
+        }
+      } else {
+        cIdx = Math.min(phrase.length, cIdx + 1);
+        searchQueryEl.textContent = phrase.slice(0, cIdx);
+        if (cIdx === phrase.length) deleting = true;
+      }
+    }, 140);
+  }
+
+  // ── 9. FAQ <details name="faq"> 旧浏览器互斥降级 (Modern Web Guidance) ──
+  if (!Object.hasOwn(HTMLDetailsElement.prototype, "name")) {
+    document.addEventListener(
+      "toggle",
+      (event) => {
+        const details = event.target;
+        if (!(details instanceof HTMLDetailsElement) || !details.open || !details.hasAttribute("name")) return;
+        const name = CSS.escape(details.getAttribute("name"));
+        for (const other of document.querySelectorAll(`details[name="${name}"]`)) {
+          if (other !== details) other.open = false;
+        }
+      },
+      { capture: true },
+    );
+  }
+
+  // ── 10. Scroll-Driven Animations 降级策略 (仅在不支持 CSS animation-timeline 时运行) ──
+  if (
+    !CSS.supports("(animation-timeline: view()) and (animation-range: entry)") &&
+    !prefersReducedMotion
+  ) {
+    const targets = document.querySelectorAll(".wenku-card, .download-card, .faq-item");
+    targets.forEach((el) => el.classList.add("scroll-reveal-fallback"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 },
+    );
+    targets.forEach((el) => io.observe(el));
+  }
+
+  // ── 11. 按钮点击水波纹 ──
+  if (!prefersReducedMotion) {
+    document.querySelectorAll(".btn").forEach((btn) => {
+      btn.addEventListener("click", function (e) {
+        const rect = this.getBoundingClientRect();
+        const ripple = document.createElement("span");
+        ripple.className = "btn-ripple";
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.width = ripple.style.height = `${size}px`;
+        ripple.style.left = `${e.clientX - rect.left - size / 2}px`;
+        ripple.style.top = `${e.clientY - rect.top - size / 2}px`;
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+  }
+
+  // ── 12. 复制 SHA-256 ──
   const copyBtn = document.getElementById("copy-sha256");
   const hashEl = document.getElementById("sha256-value");
   copyBtn?.addEventListener("click", async () => {
@@ -126,4 +345,67 @@ document.addEventListener("DOMContentLoaded", () => {
       copyBtn.textContent = "请手动复制";
     }
   });
+
+  // ── 13. 动态年份与 GitHub 最新 Release 自动同步 ──
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  (async function syncLatestRelease() {
+    const repo = "stormsnow2233/slim";
+    try {
+      const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+        headers: { Accept: "application/vnd.github.v3+json" },
+      });
+      if (!resp.ok) return;
+      const rel = await resp.json();
+      if (!rel?.tag_name) return;
+
+      const tag = rel.tag_name;
+      const body = rel.body || "";
+      const apk = (rel.assets || []).find((a) => a.name && a.name.endsWith(".apk"));
+      const apkUrl = apk?.browser_download_url || `https://github.com/${repo}/releases/download/${tag}/Shijuan-${tag}.apk`;
+      const apkName = apk?.name || `Shijuan-${tag}.apk`;
+      const apkSizeMb = apk?.size ? (apk.size / (1024 * 1024)).toFixed(1) : null;
+      const buildMatch = body.match(/Build\s*(\d+)/i) || (rel.name || "").match(/Build\s*(\d+)/i);
+      const buildStr = buildMatch ? ` (Build ${buildMatch[1]})` : "";
+      const shaMatch = body.match(/([a-f0-9]{64})/i);
+
+      const heroDl = document.getElementById("hero-download-btn");
+      if (heroDl) {
+        heroDl.href = apkUrl;
+        const svg = heroDl.querySelector("svg");
+        heroDl.innerHTML = "";
+        if (svg) heroDl.appendChild(svg);
+        heroDl.appendChild(document.createTextNode(` 下载 APK (${tag})`));
+      }
+
+      const directDl = document.getElementById("direct-download-btn");
+      if (directDl) {
+        directDl.href = apkUrl;
+        directDl.setAttribute("download", apkName);
+        const svg = directDl.querySelector("svg");
+        directDl.innerHTML = "";
+        if (svg) directDl.appendChild(svg);
+        directDl.appendChild(document.createTextNode(` 下载安装包 APK (${apkName})`));
+      }
+
+      document.querySelectorAll(".meta-row").forEach((row) => {
+        const label = row.querySelector(".meta-label")?.textContent || "";
+        const val = row.querySelector("span:not(.meta-label)");
+        if (!val) return;
+        if (label.includes("当前版本")) val.textContent = `${tag}${buildStr}`;
+        else if (label.includes("文件大小") && apkSizeMb) val.textContent = `约 ${apkSizeMb} MB`;
+      });
+
+      if (shaMatch && hashEl) {
+        hashEl.textContent = shaMatch[1].toLowerCase();
+      }
+      const capSub = document.querySelector(".capsule-sub");
+      if (capSub && apkSizeMb) {
+        capSub.textContent = `${tag} 官方版 ${apkSizeMb} MB`;
+      }
+    } catch {
+      // 离线或接口受限时保持静态预设信息
+    }
+  })();
 });

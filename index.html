@@ -3,42 +3,51 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>拾卷 (Shijuan) · 纯净安卓小说与漫画阅读器</title>
-  <meta name="description" content="拾卷 (Shijuan) 是一个纯原生、零广告的 Android 小说与漫画阅读器，支持多源聚合搜索、阅读 3.0 书源导入、贝塞尔仿真翻书、日漫右翻、Kindle 墨水屏模式、分角听书与 EPUB/TXT 导出。">
+  <meta name="color-scheme" content="light dark">
+  <title>拾卷 (Shijuan) 安卓轻小说与漫画阅读器</title>
+  <meta name="description" content="拾卷 (Shijuan) 是一款纯原生、零广告的 Android 轻小说与漫画阅读器。支持多书源聚合搜索、阅读 3.0 书源导入、贝塞尔仿真翻书、日漫右翻、Kindle 墨水屏模式、分角听书与 EPUB/TXT 整本导出。">
+  <meta name="keywords" content="拾卷, Shijuan, 轻小说文库, Wenku8, 聚合阅读器, 安卓阅读器, 仿真翻书, 日漫翻书, EPUB导出, 开源小说App">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/main.js" defer></script>
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#" class="brand" aria-label="拾卷 Shijuan 首页">
-        <svg viewBox="0 0 64 64" fill="none" width="30" height="30" aria-hidden="true">
-          <rect width="64" height="64" rx="14" fill="#2C6E49"/>
+  <!-- 顶部毛玻璃导航栏 -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="header-logo" aria-label="拾卷 Shijuan 首页">
+        <svg class="logo-icon" viewBox="0 0 64 64" fill="none" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#2E7D4E"/>
           <path d="M14 18 C14 15, 17 14, 20 14 L30 16 C31 16.2, 32 17, 32 18 L32 48 C32 47, 31 46.2, 30 46 L20 44 C16 43.5, 14 45, 14 47 Z" fill="#F4F9F4"/>
           <path d="M50 18 C50 15, 47 14, 44 14 L34 16 C33 16.2, 32 17, 32 18 L32 48 C32 47, 33 46.2, 34 46 L44 44 C48 43.5, 50 45, 50 47 Z" fill="#FFFFFF"/>
           <line x1="32" y1="17" x2="32" y2="48" stroke="#B9834A" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M42 14 L42 27 L45 25 L48 27 L48 14 Z" fill="#D97706"/>
         </svg>
-        <span>拾卷 <span class="brand-sub">Shijuan</span></span>
+        <span class="logo-name">拾卷</span>
+        <span class="logo-sub">Shijuan</span>
       </a>
 
-      <nav class="nav" aria-label="主导航">
-        <a href="#features">核心特性</a>
-        <a href="#download">版本更新与下载</a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">主要功能</a>
+        <a href="#preview">界面预览</a>
         <a href="#faq">常见问题</a>
+        <a href="#download">客户端下载</a>
         <a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener">GitHub</a>
       </nav>
 
       <div class="header-actions">
-        <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换浅色或深色模式" title="切换主题">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="切换浅色或深色外观" title="切换外观">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
           </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
         </button>
-        <a href="#download" class="btn btn-primary btn-sm">下载 v4.05</a>
-        <button id="menu-toggle" class="menu-btn" type="button" aria-label="切换导航菜单" aria-expanded="false">
+        <a href="#download" class="btn btn-primary btn-sm header-dl-btn">免费下载</a>
+        <button class="menu-toggle" type="button" aria-label="切换导航菜单" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -46,202 +55,601 @@
       </div>
     </div>
 
-    <div id="mobile-drawer" class="mobile-drawer" aria-label="移动端导航菜单">
-      <a href="#features">核心特性</a>
-      <a href="#download">版本更新与下载</a>
+    <div class="mobile-nav-drawer" aria-label="移动端导航菜单">
+      <a href="#features">主要功能</a>
+      <a href="#preview">界面预览</a>
       <a href="#faq">常见问题</a>
-      <a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="#download">客户端下载</a>
+      <a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener">GitHub 源码仓库</a>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="hero">
+    <!-- 1. Hero 概览与手机真机模型 -->
+    <section class="hero-section" id="hero">
       <div class="container hero-grid">
-        <div>
-          <p class="hero-kicker">Android 原生开源阅读器 · 最新版 v4.05</p>
-          <h1 class="hero-title">纯原生、没广告，<br>拿起来就能安静看书。</h1>
-          <p class="hero-desc">
-            平时自己看小说和漫画用的阅读器。点一次搜索同时跑多个内置书源，也支持导入阅读 3.0 书源；纯原生 StaticLayout 分页排版、贝塞尔仿真翻书、日漫右翻与 Kindle 墨水屏模式，断网照样稳稳看。
+        <div class="hero-content">
+          <span class="hero-kicker">Android 原生开源阅读器</span>
+          <h1 class="hero-title">
+            拾卷阅读器<br>
+            <span class="highlight-green">找书更快，翻页像真书一样舒服</span>
+          </h1>
+          <p class="hero-subtitle">
+            搜一本书同时跑多个内置书源，也支持导入阅读 3.0 规则。基于 Android 原生排版逐屏切分，提供贝塞尔曲线仿真翻书、日漫右翻、Kindle 墨水屏省电模式，以及 EPUB 和 TXT 整本导出。
           </p>
           <div class="hero-actions">
             <a href="https://github.com/stormsnow2233/slim/releases/download/v4.05/Shijuan-v4.05.apk" class="btn btn-primary btn-lg" id="hero-download-btn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
               下载 APK (v4.05)
             </a>
-            <a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-              查看源码
+            <a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              GitHub 源码仓库
             </a>
           </div>
-          <div class="hero-meta">
-            <span>Android 7.0+</span>
-            <span>·</span>
-            <span>约 14.4 MB</span>
-            <span>·</span>
-            <span>零广告 · 免费开源</span>
-            <span>·</span>
-            <a href="https://github.com/stormsnow2233/slim-ios" target="_blank" rel="noopener" style="text-decoration: underline;">iOS 独立版</a>
+          <div class="hero-specs">
+            <span class="spec-item"><span class="check">✓</span> 多源并发搜索</span>
+            <span class="spec-item"><span class="check">✓</span> 仿真与日漫翻书</span>
+            <span class="spec-item"><span class="check">✓</span> 断网书架持久保留</span>
+            <span class="spec-item"><span class="check">✓</span> 零广告 Android 7.0+</span>
           </div>
         </div>
 
-        <aside class="reader-demo" aria-label="阅读器交互预览">
-          <div class="demo-toolbar">
-            <div class="demo-tabs" role="tablist" aria-label="纸张配色切换">
-              <button type="button" class="demo-tab active" data-paper="paper">纸白</button>
-              <button type="button" class="demo-tab" data-paper="green">护眼绿</button>
-              <button type="button" class="demo-tab" data-paper="oled">Kindle OLED</button>
+        <!-- 纯 CSS 安卓手机真机模型 -->
+        <div class="hero-mockup-wrapper">
+          <div class="phone-frame">
+            <div class="phone-notch">
+              <div class="notch-speaker"></div>
             </div>
-            <span style="font-size: 12px; color: var(--ink-faint);">试读预览</span>
-          </div>
+            <div class="phone-screen">
+              <div class="mock-status-bar">
+                <span id="mock-clock">09:41</span>
+                <span>5G 100%</span>
+              </div>
+              <div class="mock-app-bar">
+                <span>综合书架</span>
+                <span class="brand-badge">v4.05</span>
+              </div>
+              <div class="mock-card-list">
+                <div class="mock-book-item">
+                  <div class="mock-cover mock-cover-1">
+                    <span class="cover-crease"></span>
+                    <span class="cover-text">邻家天使</span>
+                  </div>
+                  <div class="mock-info">
+                    <div class="mock-book-title">关于邻家的天使大人不知不觉把我做成废人这档子事</div>
+                    <div class="mock-book-meta">佐伯さん / 5 源已聚合</div>
+                    <div class="mock-book-desc">轻小说文库源 已读 76%</div>
+                    <div class="mock-progress-bar">
+                      <div class="mock-progress-inner" style="width: 76%;"></div>
+                    </div>
+                  </div>
+                </div>
 
-          <div class="demo-page" id="demo-page" data-paper="paper">
-            <div>
-              <div class="demo-chapter" id="demo-chapter">第一卷 · 序章</div>
-              <h2 class="demo-heading" id="demo-heading">纸墨之间的安静阅读</h2>
-              <div id="demo-body"></div>
-            </div>
-            <div class="demo-footer">
-              <span id="demo-counter">1 / 3</span>
-              <div class="demo-pager-btns">
-                <button type="button" id="demo-prev">上一页</button>
-                <button type="button" id="demo-next">下一页</button>
+                <div class="mock-book-item">
+                  <div class="mock-cover mock-cover-2">
+                    <span class="cover-crease"></span>
+                    <span class="cover-text">狼与香辛料</span>
+                  </div>
+                  <div class="mock-info">
+                    <div class="mock-book-title">狼与香辛料 (Spring Log)</div>
+                    <div class="mock-book-meta">支仓冻砂 / 完结</div>
+                    <div class="mock-book-desc">仿真翻书 已导出 EPUB</div>
+                    <div class="mock-progress-bar">
+                      <div class="mock-progress-inner" style="width: 100%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mock-book-item">
+                  <div class="mock-cover mock-cover-3">
+                    <span class="cover-crease"></span>
+                    <span class="cover-text">葬送的芙莉莲</span>
+                  </div>
+                  <div class="mock-info">
+                    <div class="mock-book-title">葬送的芙莉莲 (漫画)</div>
+                    <div class="mock-book-meta">山田钟人 / 包子漫画</div>
+                    <div class="mock-book-desc">日漫右翻 离线 135 话</div>
+                    <div class="mock-progress-bar">
+                      <div class="mock-progress-inner" style="width: 48%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-liquid-nav">
+                <span class="mock-nav-item active">书架</span>
+                <span class="mock-nav-item">搜索</span>
+                <span class="mock-nav-item">漫画</span>
+                <span class="mock-nav-item">设置</span>
               </div>
             </div>
           </div>
-        </aside>
-      </div>
-    </section>
-
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">平时用它都能干什么</h2>
-          <p class="section-sub">去掉花哨的壳，把搜索、排版、缓存和离线阅读做扎实。</p>
-        </div>
-
-        <div class="feature-grid">
-          <article class="feature-item">
-            <span class="feature-num">01</span>
-            <h3>多源聚合搜小说</h3>
-            <p>点一次搜索并发请求多个内置书源，同一本书自动合并；支持本地文件、剪贴板与订阅链接导入「阅读 3.0」JSON 书源。</p>
-          </article>
-
-          <article class="feature-item">
-            <span class="feature-num">02</span>
-            <h3>漫画与日漫模式</h3>
-            <p>内置漫画柜、包子漫画、动漫屋、漫画人等源，自带防盗链处理、目录乱序纠偏、双指缩放与日漫从右向左翻页。</p>
-          </article>
-
-          <article class="feature-item">
-            <span class="feature-num">03</span>
-            <h3>四种翻书方式</h3>
-            <p>支持上下滚动、左右平推、日漫翻书与贝塞尔曲线仿真翻书（带折角与纸背透字），切换方式时阅读进度自动换算保留。</p>
-          </article>
-
-          <article class="feature-item">
-            <span class="feature-num">04</span>
-            <h3>离线书架与增量缓存</h3>
-            <p>加入书架自动缓存目录与封面，断网后未缓存书籍依然保留在书架；支持全卷下载、补最新一话与分卷勾选删缓存。</p>
-          </article>
-
-          <article class="feature-item">
-            <span class="feature-num">05</span>
-            <h3>Kindle 墨水屏模式</h3>
-            <p>彻底关闭页面与翻页动画并自动降低亮度，提供 OLED 纯黑省电与 LCD 黑/白背景切换，适合长时间沉浸阅读。</p>
-          </article>
-
-          <article class="feature-item">
-            <span class="feature-num">06</span>
-            <h3>本地导入与离线听书</h3>
-            <p>支持导入本地 TXT、EPUB、PDF（纯图可导入为漫画），在线书籍可导出为带目录 EPUB；内置本地 TTS 与分角听书。</p>
-          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="download">
+    <!-- 2. 文库风 6 核心特性书脊卡片 -->
+    <section class="features-section" id="features">
       <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">最新版本与更新记录</h2>
-          <p class="section-sub">老版本直接覆盖安装即可，不会丢失书架与阅读进度。</p>
+        <div class="section-header">
+          <span class="section-tag">主要功能</span>
+          <h2 class="section-title">把看小说和漫画这件事做舒服</h2>
+          <p class="section-desc">延续文库经典的清爽护眼配色，用 Android 原生技术打造，流畅、纯净、零广告</p>
         </div>
 
-        <div class="release-grid">
-          <div class="download-box">
-            <div class="download-ver">
-              <h3>拾卷 v4.05</h3>
-              <span class="build-tag">Build 100</span>
+        <div class="cards-grid">
+          <article class="wenku-card">
+            <div class="card-cover-wrapper">
+              <div class="card-cover cover-gradient-1">
+                <div class="spine-crease"></div>
+                <svg class="cover-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
+                <span class="cover-title">多源聚合</span>
+              </div>
             </div>
-            <p class="download-meta">Android 7.0 及以上 · 官方正式签名 · <span>约 14.4 MB</span></p>
-
-            <div class="download-actions" style="display: flex; flex-wrap: wrap; gap: 10px;">
-              <a href="https://github.com/stormsnow2233/slim/releases/download/v4.05/Shijuan-v4.05.apk" class="btn btn-primary btn-lg" id="direct-download-btn">
-                下载 Shijuan-v4.05.apk
-              </a>
-              <a href="https://github.com/stormsnow2233/slim/releases/tag/v4.05" target="_blank" rel="noopener" class="btn btn-outline btn-lg">
-                Release 页面
-              </a>
+            <div class="card-body">
+              <div class="card-topline">
+                <h3 class="card-title">多书源并发搜索</h3>
+                <span class="pill-badge badge-green">阅读 3.0</span>
+              </div>
+              <div class="card-meta">同名书籍自动合并，全源测速与一键换源</div>
+              <p class="card-intro">
+                搜一本书同时检索多个内置书源，支持本地文件、剪贴板与订阅链接直接导入「阅读 3.0」JSON 规则书源，哪个源断了顺手就能切走。
+              </p>
+              <div class="card-tags">
+                <span class="tag">Wenku8 直连</span>
+                <span class="tag">阅读规则</span>
+                <span class="tag">自动换源</span>
+              </div>
             </div>
+          </article>
 
-            <div class="hash-row" title="APK SHA-256 校验值">
-              <span class="hash-code" id="sha256-value">d2deefffc34928a1aad293c863629d6fb5c569b6e09d0b3ddbf05483b70f5b03</span>
-              <button type="button" class="copy-btn" id="copy-sha256">复制 SHA-256</button>
+          <article class="wenku-card">
+            <div class="card-cover-wrapper">
+              <div class="card-cover cover-gradient-2">
+                <div class="spine-crease"></div>
+                <svg class="cover-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+                </svg>
+                <span class="cover-title">仿真翻书</span>
+              </div>
             </div>
-          </div>
+            <div class="card-body">
+              <div class="card-topline">
+                <h3 class="card-title">四种翻书方式</h3>
+                <span class="pill-badge badge-green">进度不变</span>
+              </div>
+              <div class="card-meta">上下滚动 / 左右平推 / 日漫右翻 / 仿真卷页</div>
+              <p class="card-intro">
+                基于二次贝塞尔曲线与离屏位图渲染的真实仿真翻书，支持折角阴影与纸背透字；切换任意翻书方式时，当前阅读进度自动换算无缝保留。
+              </p>
+              <div class="card-tags">
+                <span class="tag">贝塞尔卷页</span>
+                <span class="tag">日漫右翻</span>
+                <span class="tag">原生排版</span>
+              </div>
+            </div>
+          </article>
 
-          <ul class="changelog-list">
-            <li><strong>贝塞尔曲线仿真翻书：</strong>重写仿真翻书引擎，离屏渲染当前页与下一页位图，按真实折角曲线裁切、带折痕阴影与背面透字，彻底消除透字重叠。</li>
-            <li><strong>Kindle 电子书模式：</strong>完全关闭动画并自动降低屏幕亮度，新增 OLED（纯黑背景）与 LCD（白底 / 黑底）独立选项。</li>
-            <li><strong>断网书架与封面保留：</strong>断网状态下保留全部书架书籍，加入书架自动缓存目录与持久化封面，离线照样浏览目录与封面。</li>
-            <li><strong>漫画补齐与 TTS 优化：</strong>修复漫画「更新下载」误报缺话与补齐秒过问题；TTS 音色包下载新增实时进度条与导出/系统设置引导。</li>
-          </ul>
+          <article class="wenku-card">
+            <div class="card-cover-wrapper">
+              <div class="card-cover cover-gradient-3">
+                <div class="spine-crease"></div>
+                <svg class="cover-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/>
+                </svg>
+                <span class="cover-title">墨水屏</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-topline">
+                <h3 class="card-title">Kindle 电子书模式</h3>
+                <span class="pill-badge badge-amber">OLED/LCD</span>
+              </div>
+              <div class="card-meta">完全关闭动画，自动降低亮度极致省电</div>
+              <p class="card-intro">
+                开启电子书模式后彻底禁用页面切换与翻页动画，并提供 OLED（纯黑背景像素级省电）与 LCD（白色 / 黑色背景自由切）独立适配。
+              </p>
+              <div class="card-tags">
+                <span class="tag">零动画省电</span>
+                <span class="tag">OLED 纯黑</span>
+                <span class="tag">护眼低亮度</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wenku-card">
+            <div class="card-cover-wrapper">
+              <div class="card-cover cover-gradient-4">
+                <div class="spine-crease"></div>
+                <svg class="cover-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+                </svg>
+                <span class="cover-title">离线书架</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-topline">
+                <h3 class="card-title">断网书架与增量缓存</h3>
+                <span class="pill-badge badge-green">封面保留</span>
+              </div>
+              <div class="card-meta">加入书架自动存目录和封面，分卷按需缓存</div>
+              <p class="card-intro">
+                断网时书架上未缓存的书依然保留显示，目录与封面持久化保存不丢失；分卷弹窗可勾选追加下载或取消勾选删缓存，支持轻小说插图离线。
+              </p>
+              <div class="card-tags">
+                <span class="tag">分卷增量</span>
+                <span class="tag">插图离线</span>
+                <span class="tag">缓存体检</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wenku-card">
+            <div class="card-cover-wrapper">
+              <div class="card-cover cover-gradient-5">
+                <div class="spine-crease"></div>
+                <svg class="cover-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>
+                </svg>
+                <span class="cover-title">漫画频道</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-topline">
+                <h3 class="card-title">漫画与日漫模式</h3>
+                <span class="pill-badge badge-blue">防盗链</span>
+              </div>
+              <div class="card-meta">漫画柜 / 包子漫画 / 动漫屋 / 漫画人多源</div>
+              <p class="card-intro">
+                内置多源并发搜索与目录乱序纠偏，支持双指平滑缩放、卷轴滚动、日漫从右向左翻页，以及缓存缺失检查和一键补齐。
+              </p>
+              <div class="card-tags">
+                <span class="tag">双指缩放</span>
+                <span class="tag">日漫右翻</span>
+                <span class="tag">更新下载</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="wenku-card">
+            <div class="card-cover-wrapper">
+              <div class="card-cover cover-gradient-6">
+                <div class="spine-crease"></div>
+                <svg class="cover-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/>
+                </svg>
+                <span class="cover-title">听书导出</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-topline">
+                <h3 class="card-title">本地听书与电子书导出</h3>
+                <span class="pill-badge badge-green">TXT/EPUB</span>
+              </div>
+              <div class="card-meta">男女声分角朗读，支持本地导入与 EPUB 导出</div>
+              <p class="card-intro">
+                支持本地 TXT / EPUB / PDF 导入阅读，在线书可导出带完整目录的 EPUB；内置离线分角语音听书，支持离线音色包下载、进度显示与一键导出。
+              </p>
+              <div class="card-tags">
+                <span class="tag">带目录 EPUB</span>
+                <span class="tag">分角听书</span>
+                <span class="tag">音色包管理</span>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">常见问题</h2>
-          <p class="section-sub">安装与使用过程中遇到的小疑问。</p>
+    <!-- 3. 交互式多标签应用预览区 -->
+    <section class="preview-section" id="preview">
+      <div class="container preview-container">
+        <div class="section-header">
+          <span class="section-tag">界面预览</span>
+          <h2 class="section-title">熟悉的清爽文库绿与真实翻书体验</h2>
+          <p class="section-desc">点击下方标签切换不同模块，或者直接点阅读器底部色点与翻页按钮体验</p>
         </div>
 
-        <div class="faq-list">
-          <div class="faq-item open">
-            <button type="button" class="faq-q">
-              <span>老版本可以直接覆盖安装吗？会丢书架吗？</span>
-              <span class="faq-icon">−</span>
-            </button>
-            <div class="faq-a">
-              可以。GitHub Releases 发布的安装包均使用统一官方签名（<code>Shijuan-v*.apk</code>），直接覆盖安装即可升级，书架、阅读进度与本地缓存都会完整保留。
+        <div class="tabs">
+          <div class="preview-tabs-nav" role="tablist" aria-label="功能预览标签">
+            <button type="button" class="tab-btn active" id="btn-tab-reader" role="tab" aria-selected="true" data-target="tab-reader">原生阅读与仿真翻书</button>
+            <button type="button" class="tab-btn" id="btn-tab-search" role="tab" aria-selected="false" data-target="tab-search">多书源聚合搜索</button>
+            <button type="button" class="tab-btn" id="btn-tab-export" role="tab" aria-selected="false" data-target="tab-export">整本导出电子书</button>
+            <button type="button" class="tab-btn" id="btn-tab-shelf" role="tab" aria-selected="false" data-target="tab-shelf">离线书架与缓存</button>
+            <button type="button" class="tab-btn" id="btn-tab-comic" role="tab" aria-selected="false" data-target="tab-comic">漫画与日漫模式</button>
+          </div>
+
+          <!-- 面板 1: 原生阅读器 + 主题切换 + 翻页体验 -->
+          <div class="preview-panel active" id="tab-reader" role="tabpanel" aria-labelledby="btn-tab-reader" tabindex="0">
+            <div class="panel-inner">
+              <div class="reader-window" id="demo-reader-window">
+                <div class="reader-header">
+                  <span class="reader-book-name" id="demo-chapter-title">《狼与香辛料》第 I 卷 第 1 章</span>
+                  <span class="reader-battery" id="demo-theme-status">98% 护眼绿模式</span>
+                </div>
+                <div class="reader-content" id="demo-reader-content">
+                  <p>帕斯罗村的麦田里，沉甸甸的麦穗在初秋微风的吹拂下翻滚着金色波浪。旅行商人罗伦斯驾着装满小麦的马车，在石子路上缓缓前行。</p>
+                  <p>在这片丰饶的土地上，流传着掌管丰收的狼神赫萝的古老传说。然而当罗伦斯掀开马车后座堆叠的麦捆时，探出麦草堆的却是一对毛茸茸的尖耳……</p>
+                </div>
+                <div class="reader-footer">
+                  <span id="demo-page-progress">第 1 / 3 页 仿真翻书</span>
+                  <div class="demo-flip-actions">
+                    <button type="button" class="flip-btn" id="demo-prev-page">上一页</button>
+                    <button type="button" class="flip-btn" id="demo-next-page">下一页</button>
+                  </div>
+                </div>
+                <div class="curl-corner-hint" aria-hidden="true"></div>
+              </div>
+
+              <div class="reader-controls-bar">
+                <span class="controls-label">点击切换 5 大阅读配色与 Kindle 模式：</span>
+                <div class="theme-pill-selector" role="group" aria-label="阅读器背景主题选择">
+                  <button type="button" class="theme-dot dot-green active" data-theme="green" aria-pressed="true" aria-label="切换至护眼绿主题" title="护眼绿 (文库经典)"></button>
+                  <button type="button" class="theme-dot dot-white" data-theme="white" aria-pressed="false" aria-label="切换至纸白主题" title="纸白"></button>
+                  <button type="button" class="theme-dot dot-beige" data-theme="beige" aria-pressed="false" aria-label="切换至米黄主题" title="米黄"></button>
+                  <button type="button" class="theme-dot dot-night" data-theme="night" aria-pressed="false" aria-label="切换至夜间主题" title="夜间"></button>
+                  <button type="button" class="theme-dot dot-black" data-theme="black" aria-pressed="false" aria-label="切换至 Kindle OLED 纯黑主题" title="Kindle OLED 纯黑"></button>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>如何导入自己的「阅读 3.0」书源？</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-a">
-              进入「设置 → 书源管理」，支持从本地 JSON 文件、剪贴板粘贴或远程订阅链接一键导入阅读 3.0 规则书源，也可对全部书源做并发可用性体检。
+          <!-- 面板 2: 聚合搜索 -->
+          <div class="preview-panel" id="tab-search" role="tabpanel" aria-labelledby="btn-tab-search" hidden="until-found">
+            <div class="panel-inner">
+              <div class="search-showcase">
+                <div class="search-header-box">
+                  <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  </svg>
+                  <span class="search-query-text">关于邻家的天使大人</span><span class="search-cursor" aria-hidden="true">|</span>
+                  <span class="search-meta-badge">多源并发 240ms</span>
+                </div>
+                <div class="search-sources-status">
+                  <span class="source-chip"><span class="status-dot-green"></span> 轻小说文库 (180ms)</span>
+                  <span class="source-chip"><span class="status-dot-green"></span> SF 轻小说 (210ms)</span>
+                  <span class="source-chip"><span class="status-dot-green"></span> 笔趣阁 (240ms)</span>
+                  <span class="source-chip"><span class="status-dot-green"></span> 自定义书源 (150ms)</span>
+                </div>
+                <div class="search-result-item">
+                  <div class="search-result-cover">
+                    <span class="cover-crease"></span>
+                    <span>邻家天使</span>
+                  </div>
+                  <div class="search-result-content">
+                    <div class="search-result-title">关于邻家的天使大人不知不觉把我做成废人这档子事</div>
+                    <div class="search-result-author">作者：佐伯さん / 连载中 / 恋爱日常</div>
+                    <div class="search-result-sources">
+                      <span class="pill-badge badge-green">Wenku8 官方直链</span>
+                      <span class="pill-badge badge-green">SF 菠萝包</span>
+                      <span class="pill-badge badge-blue">已聚合 4 书源</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>下载完 TTS 离线音色包怎么用？</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-a">
-              在「设置 → 实验性功能」开启 AI 听书后，可在「缓存管理 → 资源管理」下载音色包（带实时进度）。下载后点击文件右侧「导出」或「分享」导入到 SherpaTTS / MultiTTS 等本地语音引擎，并在「系统 TTS 设置」中将其设为首选引擎即可。
+          <!-- 面板 3: TXT / EPUB 导出 -->
+          <div class="preview-panel" id="tab-export" role="tabpanel" aria-labelledby="btn-tab-export" hidden="until-found">
+            <div class="panel-inner">
+              <div class="export-showcase">
+                <div class="export-flow-grid">
+                  <div class="export-flow-card active">
+                    <div class="export-icon-row">
+                      <span class="format-badge format-epub">EPUB</span>
+                      <strong>标准 EPUB 电子书打包</strong>
+                    </div>
+                    <p>严格按 EPUB 标准打包，带完整分卷目录与高清插图，放进 Kindle、微信读书或墨水屏设备都能直接排版。</p>
+                    <div class="export-toc-list">
+                      <div>✓ 封面与简介元数据完整</div>
+                      <div>✓ 第一卷 初始相遇 (标准目录)</div>
+                      <div>✓ 第二卷 甜蜜日常 (标准目录)</div>
+                    </div>
+                  </div>
+                  <div class="export-flow-card">
+                    <div class="export-icon-row">
+                      <span class="format-badge format-txt">TXT</span>
+                      <strong>整本 TXT 秒级导出</strong>
+                    </div>
+                    <p>文库源支持整本直链打包，几秒钟就能将整本小说保存到手机 Downloads/拾卷 目录。</p>
+                    <div class="export-toc-list">
+                      <div>✓ UTF-8 编码不乱码</div>
+                      <div>✓ 章节标题规范排版</div>
+                      <div>✓ 缺章自动重试补齐</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>有 iOS 版本吗？</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-a">
-              有，iOS 版已经独立拆分维护在 <a href="https://github.com/stormsnow2233/slim-ios" target="_blank" rel="noopener" style="text-decoration: underline;">stormsnow2233/slim-ios</a> 仓库。
+          <!-- 面板 4: 离线书架 -->
+          <div class="preview-panel" id="tab-shelf" role="tabpanel" aria-labelledby="btn-tab-shelf" hidden="until-found">
+            <div class="panel-inner">
+              <div class="shelf-showcase">
+                <div class="offline-banner">
+                  <strong>离线书架已就绪</strong>
+                  <span>没网时未缓存作品同样留在书架，目录与封面本地持久化保存</span>
+                </div>
+                <div class="shelf-stats-row">
+                  <div class="shelf-stat-box">
+                    <div class="shelf-stat-num">16 本</div>
+                    <div class="shelf-stat-label">已加入书架并保存目录</div>
+                  </div>
+                  <div class="shelf-stat-box">
+                    <div class="shelf-stat-num">100%</div>
+                    <div class="shelf-stat-label">缓存校验与一键补齐</div>
+                  </div>
+                  <div class="shelf-stat-box">
+                    <div class="shelf-stat-num">0 字节</div>
+                    <div class="shelf-stat-label">取消勾选即时清理</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 面板 5: 漫画模块 -->
+          <div class="preview-panel" id="tab-comic" role="tabpanel" aria-labelledby="btn-tab-comic" hidden="until-found">
+            <div class="panel-inner">
+              <div class="comic-showcase">
+                <div class="comic-canvas-frame">
+                  <div class="comic-zoom-pill">双指自由缩放 / 日漫右翻 / 卷轴滚动</div>
+                  <div class="comic-canvas-mock">
+                    <strong>高清漫画双模阅读</strong>
+                    <span>漫画柜、包子漫画、动漫屋、漫画人多源聚合，防盗链自动适配，支持全卷缓存与更新只下最新一话</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 常见问题 (现代 CSS <details> 丝滑动画手风琴) -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">FAQ</span>
+          <h2 class="section-title">常见问题解答</h2>
+          <p class="section-desc">书源导入、翻页动画、电子书模式与离线音色包的常见疑问</p>
+        </div>
+
+        <div class="faq-container">
+          <details class="faq-item" name="faq" open>
+            <summary class="faq-question">
+              <span>1. 老版本可以直接覆盖安装吗，会丢书架吗？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>可以。GitHub Releases 发布的安装包均使用同一份官方签名（<code>Shijuan-v*.apk</code>），下载后直接覆盖安装即可，书架、阅读进度与本地缓存全部完整保留。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-question">
+              <span>2. 切换「日漫翻书 / 仿真翻书 / 上下滚动」进度会乱吗？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>不会。小说与漫画阅读器在切换翻页方式时，会自动保持当前页码；在「上下滚动」与分页模式之间互切时，也会按当前阅读位置比例精确换算定位。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-question">
+              <span>3. 电子书模式里的 OLED 和 LCD 怎么选？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>在「设置 → 实验性功能」开启电子书模式后，界面动画会全部关闭并自动降低亮度。OLED 屏幕推荐选 OLED（纯黑背景，像素级省电）；LCD 屏幕可选 LCD，并可在下方自由切换白色或黑色背景。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-question">
+              <span>4. 下载完 TTS 离线音色包之后怎么使用？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>在「设置 → 实验性功能」打开 AI 听书后，可在「缓存管理 → 资源管理」下载音色包（实时显示下载进度）。下完点击文件右侧「导出」到 <code>Download/ShijuanTTS</code> 或「分享」给 SherpaTTS / MultiTTS 导入，再到「系统 TTS 设置」将其设为默认语音引擎即可。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-question">
+              <span>5. 断网时书架上没缓存的书和目录还能看到吗？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>可以。断网状态下首页书架与漫画书架都会保留所有加入书架的作品；加入书架时也会自动缓存完整目录与持久化封面，离线也能看到封面和章节目录。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" name="faq">
+            <summary class="faq-question">
+              <span>6. 有 iOS 版本吗？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>有，iOS 版已独立拆分维护在 <a href="https://github.com/stormsnow2233/slim-ios" target="_blank" rel="noopener">stormsnow2233/slim-ios</a> 仓库，基于原生 SwiftUI 编写。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 客户端下载与版本发布 -->
+    <section class="download-section" id="download">
+      <div class="container">
+        <div class="download-card">
+          <div class="download-badge">开源免费 纯净无广告</div>
+          <h2 class="download-title">下载拾卷客户端</h2>
+          <p class="download-desc">
+            最新版本 <strong>拾卷 v4.05 (Build 100)</strong>。支持 Android 7.0 及以上系统，适配手机、折叠屏与平板设备。
+          </p>
+
+          <div class="download-buttons">
+            <a href="https://github.com/stormsnow2233/slim/releases/download/v4.05/Shijuan-v4.05.apk" class="btn btn-primary btn-xl" download="Shijuan-v4.05.apk" id="direct-download-btn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              下载安装包 APK (Shijuan-v4.05.apk)
+            </a>
+            <a href="https://github.com/stormsnow2233/slim/releases/tag/v4.05" target="_blank" rel="noopener" class="btn btn-secondary btn-xl">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M10 14L21 3"/>
+              </svg>
+              GitHub Releases 页面
+            </a>
+          </div>
+
+          <div class="download-meta-box">
+            <div class="meta-grid">
+              <div class="meta-row">
+                <span class="meta-label">应用包名</span>
+                <span>com.storm.shijuan</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">当前版本</span>
+                <span>v4.05 (Build 100)</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">文件大小</span>
+                <span>约 14.4 MB</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">系统支持</span>
+                <span>Android 7.0 及以上</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">签名状态</span>
+                <span>官方正式签名 (可覆盖升级)</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-label">iOS 仓库</span>
+                <span><a href="https://github.com/stormsnow2233/slim-ios" target="_blank" rel="noopener">stormsnow2233/slim-ios</a></span>
+              </div>
+              <div class="hash-container">
+                <span class="meta-label">SHA-256</span>
+                <span class="hash-code" id="sha256-value">d2deefffc34928a1aad293c863629d6fb5c569b6e09d0b3ddbf05483b70f5b03</span>
+                <button class="copy-btn" type="button" id="copy-sha256" aria-label="复制 SHA-256 校验和">复制校验码</button>
+              </div>
+            </div>
+
+            <div class="changelog-box">
+              <div class="changelog-title">
+                <span class="changelog-tag">v4.05 贝塞尔仿真翻书 / Kindle 墨水屏 / 断网书架持久保留</span>
+                <span class="changelog-date">GitHub Release 同步更新</span>
+              </div>
+              <ul class="changelog-list">
+                <li><strong>贝塞尔曲线真实仿真翻书：</strong>重写小说仿真翻书引擎，离屏绘制当前页与下一页，按拖拽位置实时计算卷角曲线与纸背透字，彻底解决透字重叠。</li>
+                <li><strong>日漫翻书与进度保留：</strong>新增从右向左（RTL）日漫翻书模式；在上下滚动、左右平推、日漫翻书与仿真翻书间互切时阅读进度无缝保留。</li>
+                <li><strong>Kindle 电子书模式：</strong>完全关闭界面与翻页动画并降低亮度，支持 OLED（纯黑背景）与 LCD（白底/黑底）独立选择。</li>
+                <li><strong>断网书架与封面保留：</strong>断网保留全部书架作品，加入书架自动缓存目录与持久化封面，修复漫画「更新下载」误报缺话与 TTS 音色包下载进度。</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -249,24 +657,63 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>拾卷 (Shijuan) · 仅供个人学习交流与日常阅读使用</span>
-      <div class="footer-links">
-        <a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener">Android 源码</a>
-        <a href="https://github.com/stormsnow2233/slim-ios" target="_blank" rel="noopener">iOS 源码</a>
-        <a href="https://github.com/stormsnow2233/slim/releases" target="_blank" rel="noopener">历史版本</a>
+  <!-- 移动端底部快捷胶囊 -->
+  <aside class="mobile-sticky-bottom" aria-label="移动端快速下载栏">
+    <div class="liquid-capsule">
+      <div class="capsule-info">
+        <span class="capsule-title">拾卷 Shijuan</span>
+        <span class="capsule-sub">v4.05 官方版 14.4 MB</span>
+      </div>
+      <a href="https://github.com/stormsnow2233/slim/releases/download/v4.05/Shijuan-v4.05.apk" class="btn btn-primary btn-sm">立即下载</a>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <svg viewBox="0 0 64 64" fill="none" width="28" height="28" aria-hidden="true">
+              <rect width="64" height="64" rx="14" fill="#2E7D4E"/>
+              <path d="M14 18 C14 15, 17 14, 20 14 L30 16 C31 16.2, 32 17, 32 18 L32 48 C32 47, 31 46.2, 30 46 L20 44 C16 43.5, 14 45, 14 47 Z" fill="#F4F9F4"/>
+              <path d="M50 18 C50 15, 47 14, 44 14 L34 16 C33 16.2, 32 17, 32 18 L32 48 C32 47, 33 46.2, 34 46 L44 44 C48 43.5, 50 45, 50 47 Z" fill="#FFFFFF"/>
+              <line x1="32" y1="17" x2="32" y2="48" stroke="#B9834A" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span>拾卷 Shijuan</span>
+          </div>
+          <p>致敬轻小说文库经典护眼风格，专注于纯粹阅读的开源安卓小说与漫画阅读器。</p>
+        </div>
+
+        <div class="footer-column">
+          <h4>快速导航</h4>
+          <ul>
+            <li><a href="#features">主要功能</a></li>
+            <li><a href="#preview">界面预览</a></li>
+            <li><a href="#faq">常见问题</a></li>
+            <li><a href="#download">客户端下载</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4>开源仓库</h4>
+          <ul>
+            <li><a href="https://github.com/stormsnow2233/slim" target="_blank" rel="noopener">Android 源码</a></li>
+            <li><a href="https://github.com/stormsnow2233/slim-ios" target="_blank" rel="noopener">iOS 源码</a></li>
+            <li><a href="https://github.com/stormsnow2233/slim/releases" target="_blank" rel="noopener">Releases 历史版本</a></li>
+            <li><a href="https://github.com/stormsnow2233/slim/issues" target="_blank" rel="noopener">反馈与建议</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">
+          © <span id="current-year">2026</span> 拾卷 (Shijuan) Project，所有内容均来自公开网页，仅供个人学习交流与日常阅读使用
+        </p>
       </div>
     </div>
   </footer>
-
-  <div class="mobile-sticky-bar" aria-label="移动端快捷下载栏">
-    <div class="mobile-sticky-info">
-      <div class="mobile-sticky-title">拾卷 v4.05</div>
-      <div class="mobile-sticky-sub">Build 100 · 14.4 MB · 零广告</div>
-    </div>
-    <a href="https://github.com/stormsnow2233/slim/releases/download/v4.05/Shijuan-v4.05.apk" class="btn btn-primary btn-sm">立即下载</a>
-  </div>
 
 </body>
 </html>

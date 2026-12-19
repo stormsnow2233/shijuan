@@ -468,6 +468,14 @@ a {
   gap: 6px;
 }
 
+.spec-link {
+  color: var(--primary);
+}
+
+.spec-link:hover {
+  text-decoration: underline;
+}
+
 .spec-item .check {
   color: var(--primary);
   font-weight: 800;
@@ -1568,6 +1576,102 @@ a {
   color: var(--ink-title);
 }
 
+/* ── Linux 桌面版下载入口 ── */
+.platform-alt {
+  margin: -12px 0 22px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.platform-alt a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.platform-alt a:hover,
+.linux-desc a:hover {
+  text-decoration: underline;
+}
+
+.linux-download-card {
+  margin-top: 28px;
+  scroll-margin-top: 84px;
+}
+
+.linux-desc a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.install-command-box {
+  background: var(--bg-base);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+}
+
+.install-command-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 10px;
+}
+
+.install-command-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-title);
+}
+
+.install-command-note {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.install-command-note code,
+.install-command-line code {
+  font-family: var(--font-mono);
+}
+
+.install-command-note code {
+  font-size: 0.85em;
+  background: var(--bg-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.install-command-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+}
+
+.install-command-line code {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-body);
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+
+.linux-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 16px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border-card);
+}
+
 /* ── 页脚 ── */
 .footer {
   background: var(--bg-subtle);
@@ -1762,6 +1866,19 @@ a {
 
   .faq-answer {
     padding: 0 16px 16px 16px;
+  }
+
+  .platform-alt {
+    margin-top: -6px;
+  }
+
+  .install-command-box {
+    padding: 14px;
+  }
+
+  .install-command-line {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .hash-container {

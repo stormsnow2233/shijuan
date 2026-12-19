@@ -328,22 +328,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ── 12. 复制 SHA-256 ──
-  const copyBtn = document.getElementById("copy-sha256");
+  // ── 12. 复制 SHA-256 与 Linux 一键安装命令 ──
   const hashEl = document.getElementById("sha256-value");
-  copyBtn?.addEventListener("click", async () => {
-    const text = hashEl?.textContent?.trim() || "";
-    if (!text) return;
-    try {
-      await navigator.clipboard.writeText(text);
+  document.querySelectorAll(".copy-btn[data-copy-target]").forEach((copyBtn) => {
+    const targetEl = document.getElementById(copyBtn.getAttribute("data-copy-target"));
+    copyBtn.addEventListener("click", async () => {
+      const text = targetEl?.textContent?.trim() || "";
+      if (!text) return;
       const old = copyBtn.textContent;
-      copyBtn.textContent = "已复制";
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "已复制";
+      } catch {
+        copyBtn.textContent = "请手动复制";
+      }
       setTimeout(() => {
         copyBtn.textContent = old;
       }, 1500);
-    } catch {
-      copyBtn.textContent = "请手动复制";
-    }
+    });
   });
 
   // ── 13. 动态年份与 GitHub 最新 Release 自动同步 ──
@@ -389,7 +391,7 @@ document.addEventListener("DOMContentLoaded", () => {
         directDl.appendChild(document.createTextNode(` 下载安装包 APK (${apkName})`));
       }
 
-      document.querySelectorAll(".meta-row").forEach((row) => {
+      document.querySelectorAll("#android-meta-grid .meta-row").forEach((row) => {
         const label = row.querySelector(".meta-label")?.textContent || "";
         const val = row.querySelector("span:not(.meta-label)");
         if (!val) return;
@@ -404,6 +406,42 @@ document.addEventListener("DOMContentLoaded", () => {
       if (capSub && apkSizeMb) {
         capSub.textContent = `${tag} 官方版 ${apkSizeMb} MB`;
       }
+    } catch {
+      // 离线或接口受限时保持静态预设信息
+    }
+  })();
+
+  // ── 14. Linux 桌面版 Release 自动同步（StarWhiteIsBusy/slim-linux） ──
+  (async function syncLatestLinuxRelease() {
+    const repo = "StarWhiteIsBusy/slim-linux";
+    try {
+      const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+        headers: { Accept: "application/vnd.github.v3+json" },
+      });
+      if (!resp.ok) return;
+      const rel = await resp.json();
+      const tag = rel?.tag_name;
+      if (!tag) return;
+
+      const asset = (rel.assets || []).find((a) => a.name && a.name.endsWith(".run"));
+      if (!asset) return;
+
+      const sizeMb = asset.size ? (asset.size / (1024 * 1024)).toFixed(1) : null;
+      const digest = (asset.digest || "").replace(/^sha256:/i, "").toLowerCase();
+      const bodySha = (rel.body || "").match(/([a-f0-9]{64})/i)?.[1]?.toLowerCase() || "";
+      const sha = /^[a-f0-9]{64}$/.test(digest) ? digest : bodySha;
+
+      const linuxDl = document.getElementById("linux-download-btn");
+      if (linuxDl) {
+        if (asset.browser_download_url) linuxDl.href = asset.browser_download_url;
+        if (asset.name) linuxDl.setAttribute("download", asset.name);
+      }
+      const versionEl = document.querySelector('[data-linux-meta="version"]');
+      if (versionEl) versionEl.textContent = tag;
+      const sizeEl = document.querySelector('[data-linux-meta="size"]');
+      if (sizeEl && sizeMb) sizeEl.textContent = `约 ${sizeMb} MB`;
+      const linuxHashEl = document.getElementById("linux-sha256-value");
+      if (linuxHashEl && sha) linuxHashEl.textContent = sha;
     } catch {
       // 离线或接口受限时保持静态预设信息
     }

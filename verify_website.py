@@ -31,6 +31,7 @@ class AssetCollector(HTMLParser):
         self.has_viewport = False
         self.mockup_tabs = []
         self.mockup_panels = []
+        self.github_nav_links = []
 
     def handle_starttag(self, tag, attrs):
         attr_dict = dict(attrs)
@@ -81,6 +82,8 @@ class AssetCollector(HTMLParser):
             href = attr_dict.get("href")
             if href and href.startswith("#") and len(href) > 1:
                 self.anchors.append(href[1:])
+            if "nav-repo-link" in classes:
+                self.github_nav_links.append(href)
 
 
 def run_verification():
@@ -155,6 +158,22 @@ def run_verification():
                 errors.append(f"Mockup panel {panel['platform']} initial hidden state is inconsistent")
         if not errors:
             print(f"[PASS] Multi-platform hero mockup tabs/panels verified: {', '.join(tab_platforms)}.")
+
+    # 4c. Top nav GitHub multi-repo dropdown + mobile drawer repo links
+    expected_github_repos = [
+        "https://github.com/stormsnow2233/slim",
+        "https://github.com/stormsnow2233/slim-ios",
+        "https://github.com/StarWhiteIsBusy/slim-windows",
+        "https://github.com/StarWhiteIsBusy/slim-linux",
+    ]
+    if "nav-github-trigger" not in collector.ids or "nav-github-menu" not in collector.ids:
+        errors.append("Top nav GitHub dropdown trigger/menu IDs are missing")
+    elif collector.github_nav_links != expected_github_repos:
+        errors.append(f"Top nav GitHub dropdown repo links mismatch: {collector.github_nav_links}")
+    elif html_content.count('class="mobile-repo-tag"') != len(expected_github_repos):
+        errors.append("Mobile nav drawer GitHub repo link count mismatch")
+    else:
+        print(f"[PASS] Top nav GitHub dropdown verified with {len(expected_github_repos)} platform repos + mobile links.")
 
     # 5. Start Local HTTP Static Server
     class QuietHandler(http.server.SimpleHTTPRequestHandler):

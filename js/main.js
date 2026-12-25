@@ -35,6 +35,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // ── 2b. 顶栏 GitHub 多版本仓库下拉 ──
+  const githubDropdown = document.querySelector(".nav-github");
+  const githubTrigger = document.getElementById("nav-github-trigger");
+  const githubMenu = document.getElementById("nav-github-menu");
+  if (githubDropdown && githubTrigger && githubMenu) {
+    const closeGithubMenu = () => {
+      githubMenu.hidden = true;
+      githubTrigger.setAttribute("aria-expanded", "false");
+    };
+    const openGithubMenu = () => {
+      githubMenu.hidden = false;
+      githubTrigger.setAttribute("aria-expanded", "true");
+    };
+    githubTrigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (githubMenu.hidden) openGithubMenu();
+      else closeGithubMenu();
+    });
+    githubTrigger.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowDown") return;
+      event.preventDefault();
+      if (githubMenu.hidden) openGithubMenu();
+      githubMenu.querySelector("a")?.focus();
+    });
+    githubMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeGithubMenu);
+    });
+    githubMenu.addEventListener("keydown", (event) => {
+      if (!["ArrowDown", "ArrowUp"].includes(event.key)) return;
+      const links = Array.from(githubMenu.querySelectorAll("a"));
+      if (!links.length) return;
+      event.preventDefault();
+      const current = links.indexOf(document.activeElement);
+      let next;
+      if (event.key === "ArrowDown") next = current < 0 ? 0 : (current + 1) % links.length;
+      else next = current < 0 ? links.length - 1 : (current - 1 + links.length) % links.length;
+      links[next].focus();
+    });
+    document.addEventListener("click", (event) => {
+      if (!githubMenu.hidden && !githubDropdown.contains(event.target)) {
+        closeGithubMenu();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !githubMenu.hidden) {
+        closeGithubMenu();
+        githubTrigger.focus();
+      }
+    });
+  }
+
   // ── 3. 顶栏滚动阴影加深 ──
   const header = document.querySelector(".header");
   if (header) {

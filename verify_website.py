@@ -29,11 +29,27 @@ class AssetCollector(HTMLParser):
         self.anchors = []
         self.ids = set()
         self.has_viewport = False
+        self.mockup_tabs = []
+        self.mockup_panels = []
 
     def handle_starttag(self, tag, attrs):
         attr_dict = dict(attrs)
         if "id" in attr_dict:
             self.ids.add(attr_dict["id"])
+
+        classes = set(attr_dict.get("class", "").split())
+        if tag == "button" and "mockup-tab" in classes and "data-platform" in attr_dict:
+            self.mockup_tabs.append({
+                "platform": attr_dict.get("data-platform"),
+                "controls": attr_dict.get("aria-controls"),
+                "selected": attr_dict.get("aria-selected"),
+            })
+        if "mockup-panel" in classes and "data-platform" in attr_dict:
+            self.mockup_panels.append({
+                "platform": attr_dict.get("data-platform"),
+                "id": attr_dict.get("id"),
+                "hidden": "hidden" in attr_dict,
+            })
 
         if tag == "meta":
             if attr_dict.get("name") == "viewport":
@@ -119,6 +135,26 @@ def run_verification():
             errors.append(f"Anchor #{anchor} referenced in <a> has no matching element with id=\"{anchor}\"")
         else:
             print(f"[PASS] Anchor #{anchor} matches valid DOM target id=\"{anchor}\".")
+
+    # 4b. Multi-platform hero mockup tabs/panels consistency
+    expected_platforms = ["android", "ios", "windows", "linux"]
+    tab_platforms = [t["platform"] for t in collector.mockup_tabs]
+    panel_platforms = [p["platform"] for p in collector.mockup_panels]
+    if tab_platforms != expected_platforms:
+        errors.append(f"Hero mockup tabs mismatch: expected {expected_platforms}, got {tab_platforms}")
+    elif panel_platforms != expected_platforms:
+        errors.append(f"Hero mockup panels mismatch: expected {expected_platforms}, got {panel_platforms}")
+    else:
+        for idx, (tab, panel) in enumerate(zip(collector.mockup_tabs, collector.mockup_panels)):
+            if tab["controls"] != panel["id"]:
+                errors.append(f"Mockup tab {tab['platform']} aria-controls={tab['controls']} does not match panel id={panel['id']}")
+            expected_selected = "true" if idx == 0 else "false"
+            if tab["selected"] != expected_selected:
+                errors.append(f"Mockup tab {tab['platform']} aria-selected should be {expected_selected}, got {tab['selected']}")
+            if panel["hidden"] != (idx != 0):
+                errors.append(f"Mockup panel {panel['platform']} initial hidden state is inconsistent")
+        if not errors:
+            print(f"[PASS] Multi-platform hero mockup tabs/panels verified: {', '.join(tab_platforms)}.")
 
     # 5. Start Local HTTP Static Server
     class QuietHandler(http.server.SimpleHTTPRequestHandler):

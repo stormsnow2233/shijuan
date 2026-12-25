@@ -180,22 +180,68 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // ── 6. 手机模型 3D 视差交互、实时时钟与进度条填充 ──
-  const phoneFrame = document.querySelector(".phone-frame");
+  // ── 6a. 主界面示例图多端切换 (Android / iOS / Windows / Linux) ──
+  const mockupTabs = Array.from(document.querySelectorAll(".mockup-tab"));
+  const mockupPanels = Array.from(document.querySelectorAll(".mockup-panel"));
+
+  function activateMockup(platform) {
+    mockupTabs.forEach((tab) => {
+      const selected = tab.getAttribute("data-platform") === platform;
+      tab.classList.toggle("active", selected);
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    mockupPanels.forEach((panel) => {
+      const selected = panel.getAttribute("data-platform") === platform;
+      panel.hidden = !selected;
+      panel.classList.toggle("active", selected);
+      if (!selected) {
+        const tilt = panel.querySelector(".mockup-tilt");
+        if (tilt) tilt.style.transform = "";
+      }
+    });
+  }
+
+  if (mockupTabs.length && mockupPanels.length) {
+    mockupTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        activateMockup(tab.getAttribute("data-platform"));
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % mockupTabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + mockupTabs.length) % mockupTabs.length;
+        else if (event.key === "Home") next = 0;
+        else next = mockupTabs.length - 1;
+        const nextTab = mockupTabs[next];
+        activateMockup(nextTab.getAttribute("data-platform"));
+        nextTab.focus();
+      });
+    });
+  }
+
+  // ── 6b. 示例图 3D 视差交互、实时时钟与进度条填充 ──
   const mockupWrapper = document.querySelector(".hero-mockup-wrapper");
-  if (phoneFrame && mockupWrapper && !prefersReducedMotion) {
+  const mockupStage = mockupWrapper?.querySelector(".mockup-stage");
+  if (mockupWrapper && !prefersReducedMotion) {
     mockupWrapper.addEventListener(
       "mousemove",
       (e) => {
-        const rect = mockupWrapper.getBoundingClientRect();
-        const ry = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 7;
-        const rx = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -7;
-        phoneFrame.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        const activeTilt = mockupWrapper.querySelector(".mockup-panel.active .mockup-tilt");
+        if (!activeTilt) return;
+        const rect = (mockupStage || mockupWrapper).getBoundingClientRect();
+        const ry = ((e.clientX - rect.left - rect.width / 2) / (rect.width / 2)) * 6;
+        const rx = ((e.clientY - rect.top - rect.height / 2) / (rect.height / 2)) * -5;
+        activeTilt.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       },
       { passive: true },
     );
     mockupWrapper.addEventListener("mouseleave", () => {
-      phoneFrame.style.transform = "";
+      mockupWrapper.querySelectorAll(".mockup-tilt").forEach((el) => {
+        el.style.transform = "";
+      });
     });
   }
 
@@ -378,7 +424,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const svg = heroDl.querySelector("svg");
         heroDl.innerHTML = "";
         if (svg) heroDl.appendChild(svg);
-        heroDl.appendChild(document.createTextNode(` 下载 APK (${tag})`));
+        heroDl.appendChild(document.createTextNode(` 下载 Android APK (${tag})`));
       }
 
       const directDl = document.getElementById("direct-download-btn");
@@ -406,6 +452,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (capSub && apkSizeMb) {
         capSub.textContent = `${tag} 官方版 ${apkSizeMb} MB`;
       }
+      document.querySelectorAll(".mock-app-bar .brand-badge").forEach((mockBadge) => {
+        mockBadge.textContent = tag;
+      });
     } catch {
       // 离线或接口受限时保持静态预设信息
     }

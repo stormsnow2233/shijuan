@@ -481,12 +481,132 @@ a {
   font-weight: 800;
 }
 
-/* ── 纯 CSS 安卓手机真机模型 ── */
+.hero-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.platform-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-right: 2px;
+}
+
+.platform-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  color: var(--ink-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.platform-chip:hover {
+  border-color: var(--primary-border);
+  background: var(--primary-subtle);
+  color: var(--primary);
+}
+
+/* ── 主界面多端示例切换与真机模型 ── */
 .hero-mockup-wrapper {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  perspective: 1000px;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+.mockup-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-card);
+}
+
+.mockup-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mockup-tab:hover {
+  color: var(--ink-title);
+}
+
+.mockup-tab:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.mockup-tab.active,
+.mockup-tab[aria-selected="true"] {
+  background: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(46, 125, 78, 0.28);
+}
+
+.mockup-stage {
+  width: 100%;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mockup-panel {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.mockup-panel.active {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mockup-panel.active {
+    animation: mockupPanelIn 0.38s var(--ease-spring) both;
+  }
+}
+
+@keyframes mockupPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mockup-tilt {
+  transition: transform 0.35s var(--ease-spring);
 }
 
 .phone-frame {
@@ -703,6 +823,487 @@ a {
 .mock-nav-item.active {
   color: #2e7d4e;
   font-weight: 800;
+}
+
+/* ── iOS 手机示例外观 ── */
+.ios-frame {
+  background: #f5f5f7;
+  border-color: #d5d7dc;
+}
+
+.ios-island {
+  width: 84px;
+  height: 22px;
+  top: 12px;
+  background: #0b0b0c;
+  border-radius: 999px;
+  border-bottom-left-radius: 999px;
+  border-bottom-right-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.island-camera {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #27324a, #05070c 70%);
+  margin-left: 46px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.ios-screen {
+  background: #f2f2f7;
+  color: #1c1c1e;
+  border-radius: 38px;
+  padding-bottom: 26px;
+}
+
+.ios-status-bar {
+  padding: 13px 20px 4px;
+  color: #1c1c1e;
+}
+
+.ios-screen .mock-app-bar {
+  background: rgba(255, 255, 255, 0.86);
+  border-bottom: 1px solid #e5e5ea;
+  color: #1c1c1e;
+  padding: 10px 16px;
+}
+
+.ios-screen .mock-book-item {
+  background: #ffffff;
+  border-color: #e5e5ea;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.ios-screen .mock-book-title {
+  color: #1c1c1e;
+}
+
+.ios-screen .mock-book-meta {
+  color: #8e8e93;
+}
+
+.ios-screen .mock-book-desc {
+  color: #2e7d4e;
+}
+
+.ios-screen .mock-progress-bar {
+  background: #e5e5ea;
+}
+
+.ios-screen .mock-liquid-nav {
+  bottom: 28px;
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(0, 0, 0, 0.06);
+  color: #8e8e93;
+}
+
+.ios-screen .mock-nav-item.active {
+  color: #2e7d4e;
+}
+
+.ios-home-indicator {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 104px;
+  height: 4px;
+  border-radius: 999px;
+  background: #1c1c1e;
+  opacity: 0.86;
+}
+
+/* ── Windows / Linux 桌面端示例窗口 ── */
+.desktop-stage {
+  position: relative;
+  width: min(100%, 470px);
+  height: 500px;
+  padding: 70px 16px 0;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-mockup);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.windows-stage {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.6), transparent 46%),
+    radial-gradient(circle at 82% 14%, rgba(110, 231, 183, 0.48), transparent 44%),
+    linear-gradient(145deg, #0b3b5e 0%, #0f766e 52%, #102a43 100%);
+}
+
+.linux-stage {
+  background:
+    radial-gradient(circle at 20% 18%, rgba(249, 115, 22, 0.42), transparent 44%),
+    radial-gradient(circle at 82% 22%, rgba(139, 92, 246, 0.55), transparent 46%),
+    linear-gradient(145deg, #2b1b4d 0%, #4c1d95 48%, #0f172a 100%);
+}
+
+.desktop-os-tag {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.os-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #86efac;
+  box-shadow: 0 0 0 3px rgba(134, 239, 172, 0.18);
+}
+
+.desktop-frame {
+  --d-bg: rgba(245, 250, 246, 0.78);
+  --d-titlebar: rgba(255, 255, 255, 0.42);
+  --d-sidebar: rgba(228, 241, 231, 0.72);
+  --d-card: rgba(255, 255, 255, 0.74);
+  --d-border: rgba(20, 40, 26, 0.1);
+  --d-ink: #14281a;
+  --d-muted: #5a7360;
+  --d-accent: #2e7d4e;
+  --d-active-bg: rgba(46, 125, 78, 0.14);
+  --d-chip-bg: rgba(46, 125, 78, 0.12);
+  width: 100%;
+  height: 430px;
+  border-radius: 12px 12px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--d-bg);
+  color: var(--d-ink);
+  box-shadow: 0 -12px 38px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  transform-origin: center bottom;
+  user-select: none;
+}
+
+.linux-frame {
+  --d-bg: rgba(18, 27, 22, 0.8);
+  --d-titlebar: rgba(0, 0, 0, 0.24);
+  --d-sidebar: rgba(8, 15, 11, 0.5);
+  --d-card: rgba(255, 255, 255, 0.075);
+  --d-border: rgba(255, 255, 255, 0.12);
+  --d-ink: #eef6ef;
+  --d-muted: #9db3a2;
+  --d-accent: #7dd3a0;
+  --d-active-bg: rgba(125, 211, 160, 0.16);
+  --d-chip-bg: rgba(125, 211, 160, 0.15);
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+}
+
+.desktop-titlebar {
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 0 12px;
+  background: var(--d-titlebar);
+  border-bottom: 1px solid var(--d-border);
+}
+
+.desktop-title-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.desktop-app-icon {
+  flex-shrink: 0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.desktop-app-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--d-ink);
+  line-height: 1;
+}
+
+.desktop-app-sub {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--d-muted);
+  line-height: 1;
+}
+
+.win-actions {
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+}
+
+.win-ctrl {
+  width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--d-ink);
+  opacity: 0.78;
+}
+
+.win-close {
+  font-size: 11px;
+}
+
+.linux-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 6px;
+}
+
+.linux-ctrl {
+  position: relative;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.linux-close {
+  background: #ef6b5a;
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.linux-min::after {
+  content: "";
+  position: absolute;
+  left: 2.5px;
+  right: 2.5px;
+  top: 6px;
+  height: 1.2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.linux-max::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  border: 1.1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 1px;
+}
+
+.linux-close::after {
+  content: "×";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.desktop-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.desktop-sidebar {
+  width: 72px;
+  flex-shrink: 0;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--d-sidebar);
+  border-right: 1px solid var(--d-border);
+}
+
+.desktop-side-item {
+  padding: 7px 8px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--d-muted);
+  white-space: nowrap;
+}
+
+.desktop-side-item.active {
+  background: var(--d-active-bg);
+  color: var(--d-accent);
+  font-weight: 800;
+}
+
+.desktop-main {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.desktop-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.desktop-greeting {
+  font-size: 9px;
+  color: var(--d-muted);
+  margin-bottom: 2px;
+}
+
+.desktop-heading {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--d-ink);
+  line-height: 1.2;
+}
+
+.desktop-count-pill {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  background: var(--d-chip-bg);
+  color: var(--d-accent);
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.desktop-book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.desktop-book-card {
+  min-width: 0;
+  padding: 7px;
+  border-radius: 9px;
+  background: var(--d-card);
+  border: 1px solid var(--d-border);
+}
+
+.desktop-book-cover {
+  height: 108px;
+  border-radius: 7px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 8px 5px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.desktop-cover-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.desktop-book-title {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--d-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desktop-book-meta {
+  margin-top: 1px;
+  font-size: 8.5px;
+  color: var(--d-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desktop-book-card .mock-progress-bar {
+  height: 3px;
+  margin-top: 4px;
+  background: rgba(127, 127, 127, 0.2);
+}
+
+.desktop-book-card .mock-progress-inner {
+  background: var(--d-accent);
+}
+
+.desktop-reading-strip {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--d-card);
+  border: 1px solid var(--d-border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.desktop-reading-head {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--d-accent);
+}
+
+.desktop-reading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.desktop-reading-title {
+  min-width: 0;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--d-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desktop-reading-meta {
+  flex-shrink: 0;
+  font-size: 8.5px;
+  color: var(--d-muted);
+  white-space: nowrap;
 }
 
 /* ── 通用 Section 标题 ── */
@@ -1874,6 +2475,35 @@ a {
 
   .platform-alt {
     margin-top: -6px;
+  }
+
+  .mockup-tabs {
+    gap: 2px;
+  }
+
+  .mockup-tab {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+  }
+
+  .desktop-stage {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .desktop-sidebar {
+    width: 58px;
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .desktop-main {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .desktop-book-grid {
+    gap: 6px;
   }
 
   .install-command-box {

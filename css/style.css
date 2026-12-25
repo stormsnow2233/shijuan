@@ -1576,7 +1576,7 @@ a {
   color: var(--ink-title);
 }
 
-/* ── Linux 桌面版下载入口 ── */
+/* ── Windows / Linux 桌面版下载入口 ── */
 .platform-alt {
   margin: -12px 0 22px;
   font-size: 0.88rem;
@@ -1589,15 +1589,18 @@ a {
 }
 
 .platform-alt a:hover,
+.windows-desc a:hover,
 .linux-desc a:hover {
   text-decoration: underline;
 }
 
+.windows-download-card,
 .linux-download-card {
   margin-top: 28px;
   scroll-margin-top: 84px;
 }
 
+.windows-desc a,
 .linux-desc a {
   color: var(--primary);
   font-weight: 600;
@@ -1663,6 +1666,7 @@ a {
   word-break: break-all;
 }
 
+.windows-tags,
 .linux-tags {
   display: flex;
   flex-wrap: wrap;

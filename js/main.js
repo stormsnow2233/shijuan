@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // ── 12. 复制 SHA-256 与 Linux 一键安装命令 ──
+  // ── 12. 复制 SHA-256、Windows 与 Linux 一键安装命令 ──
   const hashEl = document.getElementById("sha256-value");
   document.querySelectorAll(".copy-btn[data-copy-target]").forEach((copyBtn) => {
     const targetEl = document.getElementById(copyBtn.getAttribute("data-copy-target"));
@@ -442,6 +442,50 @@ document.addEventListener("DOMContentLoaded", () => {
       if (sizeEl && sizeMb) sizeEl.textContent = `约 ${sizeMb} MB`;
       const linuxHashEl = document.getElementById("linux-sha256-value");
       if (linuxHashEl && sha) linuxHashEl.textContent = sha;
+    } catch {
+      // 离线或接口受限时保持静态预设信息
+    }
+  })();
+
+  // ── 15. Windows 桌面版 Release 自动同步（StarWhiteIsBusy/slim-windows） ──
+  (async function syncLatestWindowsRelease() {
+    const repo = "StarWhiteIsBusy/slim-windows";
+    try {
+      const resp = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+        headers: { Accept: "application/vnd.github.v3+json" },
+      });
+      if (!resp.ok) return;
+      const rel = await resp.json();
+      const tag = rel?.tag_name;
+      if (!tag) return;
+
+      const assets = rel.assets || [];
+      const msi = assets.find((a) => a.name && a.name.endsWith(".msi"));
+      const zip = assets.find((a) => a.name && a.name.endsWith(".zip"));
+      const mainAsset = msi || zip;
+      if (!mainAsset) return;
+
+      const sizeMb = mainAsset.size ? (mainAsset.size / (1024 * 1024)).toFixed(1) : null;
+      const digest = (mainAsset.digest || "").replace(/^sha256:/i, "").toLowerCase();
+      const bodySha = (rel.body || "").match(/([a-f0-9]{64})/i)?.[1]?.toLowerCase() || "";
+      const sha = /^[a-f0-9]{64}$/.test(digest) ? digest : bodySha;
+
+      const windowsDl = document.getElementById("windows-download-btn");
+      if (windowsDl) {
+        if (mainAsset.browser_download_url) windowsDl.href = mainAsset.browser_download_url;
+        if (mainAsset.name) windowsDl.setAttribute("download", mainAsset.name);
+      }
+      const windowsPortable = document.getElementById("windows-portable-btn");
+      if (windowsPortable && zip) {
+        if (zip.browser_download_url) windowsPortable.href = zip.browser_download_url;
+        if (zip.name) windowsPortable.setAttribute("download", zip.name);
+      }
+      const versionEl = document.querySelector('[data-windows-meta="version"]');
+      if (versionEl) versionEl.textContent = tag;
+      const sizeEl = document.querySelector('[data-windows-meta="size"]');
+      if (sizeEl && sizeMb) sizeEl.textContent = `约 ${sizeMb} MB`;
+      const windowsHashEl = document.getElementById("windows-sha256-value");
+      if (windowsHashEl && sha) windowsHashEl.textContent = sha;
     } catch {
       // 离线或接口受限时保持静态预设信息
     }
